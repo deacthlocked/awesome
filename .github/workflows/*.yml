@@ -1,0 +1,37 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      addresses:
+        - "2001:db8:1::10/64"
+        - "2001:db8:1::11/64"
+        - "2001:db8:1::12/64"
+      routes:
+        - to: "2001:db8:1::/64"
+          via: "fe80::1"
+          table: 100
+        - to: "::/0"
+          via: "fe80::1"
+          table: 100
+        - to: "2001:db8:1::/64"
+          via: "fe80::1"
+          table: 101
+        - to: "::/0"
+          via: "fe80::1"
+          table: 101
+        - to: "2001:db8:1::/64"
+          via: "fe80::1"
+          table: 102
+        - to: "::/0"
+          via: "fe80::1"
+          table: 102
+      routing-policy:
+        - from: "2001:db8:1::10/128"
+          table: 100
+          priority: 100
+        - from: "2001:db8:1::11/128"
+          table: 101
+          priority: 101
+        - from: "2001:db8:1::12/128"
+          table: 102
+          priority: 102
